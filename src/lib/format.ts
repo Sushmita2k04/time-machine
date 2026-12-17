@@ -118,3 +118,22 @@ export function formatLength(metres: number): string {
   if (metres >= 0.001) return `${short(metres * 1000)} mm`
   return `${scientific(metres, 2)} m`
 }
+
+/** How far light travels in a given time: "1.28 light seconds", "12.5 light minutes", "4.25 light years". */
+export function formatLightDistance(lightYears: number): string {
+  const seconds = lightYears * SECONDS_PER_YEAR
+  if (seconds < SECONDS_PER_MINUTE) return `${short(seconds)} light seconds`
+  if (seconds < SECONDS_PER_HOUR) return `${short(seconds / SECONDS_PER_MINUTE)} light minutes`
+  if (seconds < SECONDS_PER_DAY) return `${short(seconds / SECONDS_PER_HOUR)} light hours`
+  if (lightYears < 1) return `${short(seconds / SECONDS_PER_DAY)} light days`
+  const amount = lightYears < 1000 ? short(lightYears) : formatNumber(lightYears)
+  return `${amount} light ${lightYears === 1 ? 'year' : 'years'}`
+}
+
+/** A calendar year: "2031" and "28,697" as they are, very far years in words ("2.54 million"). */
+export function formatYear(year: number): string {
+  if (!Number.isFinite(year)) return '∞'
+  if (year < 10_000) return String(Math.floor(year))
+  if (year < 1e6) return Math.floor(year).toLocaleString('en-US')
+  return formatNumber(year)
+}

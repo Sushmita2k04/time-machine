@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
@@ -91,6 +91,21 @@ describe('Readout', () => {
   it('uses a custom format', () => {
     render(<Readout label="Arrival year" value={2047.4} format={(v) => String(Math.round(v))} />)
     expect(screen.getByText('2047')).toBeInTheDocument()
+  })
+
+  it('rolls to exactly the new value, even from a huge number to a small one', () => {
+    vi.useFakeTimers()
+    try {
+      const { rerender } = render(<Readout label="Energy" value={5.47e22} />)
+      rerender(<Readout label="Energy" value={96_450} />)
+      act(() => {
+        vi.advanceTimersByTime(1000)
+      })
+      // Rounding inside the animation used to leave this at 0.
+      expect(screen.getByText('96,450')).toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

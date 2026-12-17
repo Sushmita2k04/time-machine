@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { SECONDS_PER_YEAR } from './constants'
 import { DESTINATIONS, findDestination } from './destinations'
 import { SPEED_PRESETS } from './presets'
+import { findShip, SHIPS } from './ships'
 import { kineticEnergy, planTrip } from './trip'
 
 describe('planTrip', () => {
@@ -65,5 +66,20 @@ describe('SPEED_PRESETS', () => {
     for (const preset of SPEED_PRESETS.filter((p) => p.real)) {
       expect(preset.beta).toBeLessThan(0.001)
     }
+  })
+})
+
+describe('SHIPS', () => {
+  it('have unique ids and go lightest first', () => {
+    const ids = SHIPS.map((ship) => ship.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (let i = 1; i < SHIPS.length; i++) {
+      expect(SHIPS[i].massKg).toBeGreaterThan(SHIPS[i - 1].massKg)
+    }
+  })
+
+  it('can be found by id', () => {
+    expect(findShip('probe')?.massKg).toBe(1000)
+    expect(findShip('ufo')).toBeUndefined()
   })
 })

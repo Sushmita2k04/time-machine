@@ -23,6 +23,11 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'How far into the future?' })).toBeInTheDocument()
   })
 
+  it('opens the trip planner page', () => {
+    renderAt('/trip-planner')
+    expect(screen.getByRole('heading', { name: 'Where do you want to go?' })).toBeInTheDocument()
+  })
+
   it('shows a fallback for unknown pages', () => {
     renderAt('/nowhere')
     expect(screen.getByRole('heading', { name: 'Lost in spacetime' })).toBeInTheDocument()

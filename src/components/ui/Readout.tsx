@@ -44,7 +44,8 @@ function useRollingNumber(target: number, duration: number, instant: boolean): n
     const start = performance.now()
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)
-      const next = from + (target - from) * easeOutCubic(t)
+      // Land exactly on the target: from + (target − from) can round to 0 when from is huge.
+      const next = t < 1 ? from + (target - from) * easeOutCubic(t) : target
       displayRef.current = next
       setDisplay(next)
       if (t < 1) frame = requestAnimationFrame(tick)

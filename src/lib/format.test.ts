@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatLength, formatNumber, formatSpeed, formatStretch } from './format'
+import {
+  formatDuration,
+  formatLength,
+  formatLightDistance,
+  formatNumber,
+  formatSpeed,
+  formatStretch,
+  formatYear,
+} from './format'
 
 describe('formatNumber', () => {
   it.each([
@@ -85,5 +93,33 @@ describe('formatLength', () => {
     [Infinity, '∞'],
   ])('%s m → %s', (metres, expected) => {
     expect(formatLength(metres)).toBe(expected)
+  })
+})
+
+describe('formatLightDistance', () => {
+  const YEAR = 365.25 * 86_400
+  it.each([
+    [1.28 / YEAR, '1.28 light seconds'],
+    [750 / YEAR, '12.5 light minutes'],
+    [(5 * 3600) / YEAR, '5.00 light hours'],
+    [0.5, '183 light days'],
+    [1, '1.00 light year'],
+    [40.7, '40.7 light years'],
+    [550, '550 light years'],
+    [26_670, '26,670 light years'],
+    [2_537_000, '2.54 million light years'],
+  ])('%s ly → %s', (lightYears, expected) => {
+    expect(formatLightDistance(lightYears)).toBe(expected)
+  })
+})
+
+describe('formatYear', () => {
+  it.each([
+    [2030.9, '2030'],
+    [28_697.2, '28,697'],
+    [5.4761e14, '547.61 trillion'],
+    [Infinity, '∞'],
+  ])('%s → %s', (year, expected) => {
+    expect(formatYear(year)).toBe(expected)
   })
 })

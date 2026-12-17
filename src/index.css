@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-space: #070b14;
+  --color-panel: #0a1220;
+  --color-neon: #5dcaa5;
+  --color-neon-dim: #0f6e56;
+  --color-pulse: #7f77dd;
+  --color-pulse-soft: #cecbf6;
+}
+
+html {
+  background-color: var(--color-space);
+  color: #e1f5ee;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}

@@ -1,0 +1,127 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
+import { MemoryRouter } from 'react-router'
+import { describe, expect, it, vi } from 'vitest'
+import { motionPreference } from '../../test/setup'
+import { Button } from './Button'
+import { HudPanel } from './HudPanel'
+import { NavBar } from './NavBar'
+import { Readout } from './Readout'
+import { Slider } from './Slider'
+
+describe('HudPanel', () => {
+  it('shows its title as a heading and its content', () => {
+    render(
+      <HudPanel title="Readouts">
+        <p>Inside</p>
+      </HudPanel>,
+    )
+    expect(screen.getByRole('heading', { name: 'Readouts' })).toBeInTheDocument()
+    expect(screen.getByText('Inside')).toBeInTheDocument()
+  })
+})
+
+describe('Button', () => {
+  it('is a plain button by default, so it never submits a form by accident', () => {
+    render(<Button>Launch</Button>)
+    expect(screen.getByRole('button', { name: 'Launch' })).toHaveAttribute('type', 'button')
+  })
+
+  it('reports a pressed toggle', () => {
+    render(<Button pressed>99% of light</Button>)
+    expect(screen.getByRole('button', { name: '99% of light' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('calls onClick', () => {
+    const onClick = vi.fn()
+    render(<Button onClick={onClick}>Go</Button>)
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }))
+    expect(onClick).toHaveBeenCalledOnce()
+  })
+})
+
+describe('Slider', () => {
+  function Controlled() {
+    const [value, setValue] = useState(50)
+    return (
+      <Slider
+        label="Velocity"
+        value={value}
+        min={10}
+        max={99.9}
+        step={0.1}
+        onChange={setValue}
+        formatValue={(v) => `${v.toFixed(1)}% c`}
+        hint="Percent of light speed"
+      />
+    )
+  }
+
+  it('is labelled, shows its value and reads it out', () => {
+    render(<Controlled />)
+    const slider = screen.getByRole('slider', { name: 'Velocity' })
+    expect(slider).toHaveAttribute('aria-valuetext', '50.0% c')
+    expect(slider).toHaveAccessibleDescription('Percent of light speed')
+    expect(screen.getByText('50.0% c')).toBeInTheDocument()
+  })
+
+  it('sends the new number when moved', () => {
+    render(<Controlled />)
+    const slider = screen.getByRole('slider', { name: 'Velocity' })
+    fireEvent.change(slider, { target: { value: '99' } })
+    expect(slider).toHaveAttribute('aria-valuetext', '99.0% c')
+  })
+})
+
+describe('Readout', () => {
+  it('shows the label, number and unit', () => {
+    render(<Readout label="Earth clock" value={21.27} unit="yr" />)
+    expect(screen.getByText('Earth clock')).toBeInTheDocument()
+    expect(screen.getByText('21.27')).toBeInTheDocument()
+    expect(screen.getByText('yr')).toBeInTheDocument()
+  })
+
+  it('jumps straight to a new value when the visitor prefers reduced motion', () => {
+    motionPreference.reduce = true
+    const { rerender } = render(<Readout label="Earth clock" value={2} />)
+    rerender(<Readout label="Earth clock" value={22.37} />)
+    expect(screen.getByText('22.37')).toBeInTheDocument()
+  })
+
+  it('uses a custom format', () => {
+    render(<Readout label="Arrival year" value={2047.4} format={(v) => String(Math.round(v))} />)
+    expect(screen.getByText('2047')).toBeInTheDocument()
+  })
+})
+
+describe('NavBar', () => {
+  const items = [
+    { to: '/', label: 'Home' },
+    { to: '/calculator', label: 'Calculator' },
+  ]
+
+  it('marks the current page', () => {
+    render(
+      <MemoryRouter initialEntries={['/calculator']}>
+        <NavBar items={items} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'Calculator' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('opens and closes the mobile menu', () => {
+    render(
+      <MemoryRouter>
+        <NavBar items={items} />
+      </MemoryRouter>,
+    )
+    const toggle = screen.getByRole('button', { name: 'Open menu' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(toggle)
+    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getAllByRole('link', { name: 'Calculator' })).toHaveLength(2)
+
+    fireEvent.click(screen.getAllByRole('link', { name: 'Calculator' })[1])
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false')
+  })
+})

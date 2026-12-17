@@ -1,20 +1,136 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/orbitron';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 
 @theme {
+  /* Surfaces */
   --color-space: #070b14;
   --color-panel: #0a1220;
+  --color-panel-raised: #0f1a2c;
+
+  /* Neon teal: the main accent */
   --color-neon: #5dcaa5;
+  --color-neon-bright: #9fe1cb;
   --color-neon-dim: #0f6e56;
+
+  /* Purple pulse: the second accent, used for "future" values */
   --color-pulse: #7f77dd;
   --color-pulse-soft: #cecbf6;
+
+  /* Text */
+  --color-starlight: #e1f5ee;
+  --color-dust: #8f9b98;
+
+  /* Warnings, like "this speed is not possible today" */
+  --color-flare: #ef9f27;
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Orbitron Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
-html {
-  background-color: var(--color-space);
-  color: #e1f5ee;
+@layer base {
+  html {
+    background-color: var(--color-space);
+    color: var(--color-starlight);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-neon-dim);
+    color: white;
+  }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
+/* Range slider: a thin neon track with a glowing round thumb. */
+@layer components {
+  .hud-range {
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .hud-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      var(--color-neon) var(--fill, 0%),
+      var(--color-neon-dim) var(--fill, 0%)
+    );
+  }
+
+  .hud-range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-neon-dim);
+  }
+
+  .hud-range::-moz-range-progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-neon);
+  }
+
+  .hud-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--color-space);
+    border: 2px solid var(--color-neon);
+    box-shadow: 0 0 10px var(--color-neon);
+  }
+
+  .hud-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-space);
+    border: 2px solid var(--color-neon);
+    box-shadow: 0 0 10px var(--color-neon);
+  }
+
+  .hud-range:focus-visible {
+    outline: none;
+  }
+
+  .hud-range:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-neon-bright);
+    outline-offset: 3px;
+  }
+
+  .hud-range:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-neon-bright);
+    outline-offset: 3px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

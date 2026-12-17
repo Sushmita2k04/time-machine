@@ -22,10 +22,10 @@ describe('Home page', () => {
     )
   })
 
-  it('shows the drawn black hole, with no "can\'t show 3D" caption', () => {
+  it('shows the drawn black hole, with no "can\'t draw 3D" caption', () => {
     renderHome()
     expect(screen.getByRole('img', { name: /Drawing of a black hole/ })).toBeInTheDocument()
-    expect(screen.queryByText(/can't show the 3D view/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/can't draw the 3D view/)).not.toBeInTheDocument()
   })
 
   it('gives real facts worked out by the physics engine', () => {

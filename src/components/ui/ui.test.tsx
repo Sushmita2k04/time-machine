@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
@@ -151,7 +151,9 @@ describe('NavBar', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(toggle)
     expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getAllByRole('link', { name: 'Calculator' })).toHaveLength(2)
+    // The phone menu links belong to the main navigation landmark too.
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    expect(within(nav).getAllByRole('link', { name: 'Calculator' })).toHaveLength(2)
 
     fireEvent.click(screen.getAllByRole('link', { name: 'Calculator' })[1])
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false')

@@ -9,7 +9,9 @@ describe('Black hole page', () => {
     render(<BlackHole />)
     expect(screen.getByRole('heading', { name: 'Black hole' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Drawing of a black hole/ })).toBeInTheDocument()
-    expect(screen.getByText("Your browser can't show the 3D view, so this is a drawing.")).toBeInTheDocument()
+    expect(
+      screen.getByText("This device can't draw the 3D view smoothly, so here is a drawing instead."),
+    ).toBeInTheDocument()
   })
 
   it('hides the 3D controls when there is no 3D view', () => {

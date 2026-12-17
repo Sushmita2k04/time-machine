@@ -4,7 +4,7 @@
  * Also used as the light first picture on the home page, without the caption.
  */
 export function BlackHoleFallback({
-  caption = "Your browser can't show the 3D view, so this is a drawing.",
+  caption = "This device can't draw the 3D view smoothly, so here is a drawing instead.",
 }: {
   caption?: string | null
 }) {

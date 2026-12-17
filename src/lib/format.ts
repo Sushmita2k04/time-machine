@@ -104,3 +104,17 @@ export function formatStretch(gamma: number, gammaMinusOne: number): string {
   if (gammaMinusOne < 0.001) return gammaMinusOne === 0 ? '1' : `1 + ${scientific(gammaMinusOne, 2)}`
   return formatNumber(gamma)
 }
+
+/** A distance in the friendliest unit: "3.40 m", "12.7 km", "12,700 km", "1.27 billion km". Takes metres. */
+export function formatLength(metres: number): string {
+  if (!Number.isFinite(metres)) return '∞'
+  if (metres <= 0) return '0 m'
+  if (metres >= 1000) {
+    const km = metres / 1000
+    return `${km >= 1000 ? formatNumber(km) : short(km)} km`
+  }
+  if (metres >= 1) return `${short(metres)} m`
+  if (metres >= 0.01) return `${short(metres * 100)} cm`
+  if (metres >= 0.001) return `${short(metres * 1000)} mm`
+  return `${scientific(metres, 2)} m`
+}

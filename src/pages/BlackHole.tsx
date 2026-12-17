@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
+import { DropClock } from '../components/blackhole/DropClock'
 import { BlackHoleFallback } from '../components/three/BlackHoleFallback'
 import { DEFAULT_DISTANCE, MAX_DISTANCE, MIN_DISTANCE } from '../components/three/sceneConfig'
 import { Button, HudPanel } from '../components/ui'
@@ -134,6 +135,8 @@ export default function BlackHole() {
             </HudPanel>
           ))}
         </div>
+
+        <DropClock />
 
         <HudPanel title="How big is a black hole?">
           <div className="grid gap-6 sm:grid-cols-2">

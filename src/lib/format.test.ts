@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatNumber, formatSpeed, formatStretch } from './format'
+import { formatDuration, formatLength, formatNumber, formatSpeed, formatStretch } from './format'
 
 describe('formatNumber', () => {
   it.each([
@@ -70,5 +70,20 @@ describe('formatStretch', () => {
 
   it('shows exactly 1 when standing still', () => {
     expect(formatStretch(1, 0)).toBe('1')
+  })
+})
+
+describe('formatLength', () => {
+  it.each([
+    [0, '0 m'],
+    [0.0005, '5.00 × 10⁻⁴ m'],
+    [0.0042, '4.20 mm'],
+    [0.42, '42.0 cm'],
+    [1.27, '1.27 m'],
+    [12_700, '12.7 km'],
+    [6.35e9, '6.35 million km'],
+    [Infinity, '∞'],
+  ])('%s m → %s', (metres, expected) => {
+    expect(formatLength(metres)).toBe(expected)
   })
 })

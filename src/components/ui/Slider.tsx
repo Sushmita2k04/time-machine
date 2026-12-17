@@ -1,4 +1,6 @@
 import { useId, type CSSProperties } from 'react'
+import { spokenScientific } from '../../lib/scientific'
+import { ScientificText } from './ScientificText'
 
 interface SliderProps {
   label: string
@@ -28,7 +30,7 @@ export function Slider({ label, value, min, max, step = 1, onChange, formatValue
         </label>
         {/* Hidden from screen readers: the slider already reads this value out through aria-valuetext. */}
         <output htmlFor={id} aria-hidden="true" className="font-mono text-sm text-white tabular-nums">
-          {shown}
+          <ScientificText text={shown} />
         </output>
       </div>
       <input
@@ -39,7 +41,7 @@ export function Slider({ label, value, min, max, step = 1, onChange, formatValue
         max={max}
         step={step}
         value={value}
-        aria-valuetext={shown}
+        aria-valuetext={spokenScientific(shown)}
         aria-describedby={hint ? hintId : undefined}
         style={{ '--fill': `${fill}%` } as CSSProperties}
         onChange={(event) => onChange(Number(event.target.value))}

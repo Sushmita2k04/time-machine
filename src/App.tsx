@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import { NavBar, Starfield, type NavItem } from './components/ui'
+import BlackHole from './pages/BlackHole'
 import Calculator from './pages/Calculator'
 
 const navItems: readonly NavItem[] = [
@@ -33,7 +34,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<ComingSoon title="Jump into the future" />} />
             <Route path="/calculator" element={<Calculator />} />
-            <Route path="/black-hole" element={<ComingSoon title="Black hole" />} />
+            <Route path="/black-hole" element={<BlackHole />} />
             <Route path="/trip-planner" element={<ComingSoon title="Trip planner" />} />
             <Route path="/science" element={<ComingSoon title="Science" />} />
             {DesignPreview && <Route path="/design" element={<DesignPreview />} />}

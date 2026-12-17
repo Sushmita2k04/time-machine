@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { motionPreference } from '../../test/setup'
 import { Button } from './Button'
 import { HudPanel } from './HudPanel'
+import { LinkButton } from './LinkButton'
 import { NavBar } from './NavBar'
 import { Readout } from './Readout'
 import { Slider } from './Slider'
@@ -37,6 +38,22 @@ describe('Button', () => {
     render(<Button onClick={onClick}>Go</Button>)
     fireEvent.click(screen.getByRole('button', { name: 'Go' }))
     expect(onClick).toHaveBeenCalledOnce()
+  })
+})
+
+describe('LinkButton', () => {
+  it('is a real link that looks like a button', () => {
+    render(
+      <MemoryRouter>
+        <LinkButton to="/calculator" variant="ghost" size="lg">
+          Go
+        </LinkButton>
+      </MemoryRouter>,
+    )
+    const link = screen.getByRole('link', { name: 'Go' })
+    expect(link).toHaveAttribute('href', '/calculator')
+    expect(link.className).toContain('border-neon-dim')
+    expect(link.className).toContain('px-6')
   })
 })
 

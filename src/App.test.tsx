@@ -28,8 +28,14 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Where do you want to go?' })).toBeInTheDocument()
   })
 
-  it('shows a fallback for unknown pages', () => {
+  it('opens the science page', () => {
+    renderAt('/science')
+    expect(screen.getByRole('heading', { level: 1, name: 'The science' })).toBeInTheDocument()
+  })
+
+  it('shows a 404 page with a way home for unknown pages', () => {
     renderAt('/nowhere')
     expect(screen.getByRole('heading', { name: 'Lost in spacetime' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to the present' })).toHaveAttribute('href', '/')
   })
 })

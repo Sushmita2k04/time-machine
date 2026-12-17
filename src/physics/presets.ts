@@ -74,3 +74,10 @@ export const SPEED_PRESETS: readonly SpeedPreset[] = [
     note: 'About 22 Earth years per ship year.',
   },
 ]
+
+/** A speed preset by id. Throws for an unknown id, since ids are fixed in the code above. */
+export function findSpeedPreset(id: string): SpeedPreset {
+  const preset = SPEED_PRESETS.find((p) => p.id === id)
+  if (!preset) throw new RangeError(`No speed preset called "${id}"`)
+  return preset
+}

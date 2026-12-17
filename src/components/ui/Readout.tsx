@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { cx } from '../../lib/cx'
 import { formatNumber } from '../../lib/format'
+import { ScientificText } from './ScientificText'
 
 type Tone = 'white' | 'neon' | 'pulse'
 
@@ -78,7 +79,7 @@ export function Readout({
           toneClasses[tone],
         )}
       >
-        {format(display)}
+        <ScientificText text={format(display)} />
         {unit && <span className="ml-1.5 text-[0.55em] text-dust">{unit}</span>}
       </div>
     </div>

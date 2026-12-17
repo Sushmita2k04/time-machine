@@ -49,3 +49,58 @@ export function formatNumber(value: number, digits = 2): string {
   if (abs >= 100) return value.toFixed(Math.min(digits, 1))
   return value.toFixed(digits)
 }
+
+/** About three significant digits: 7.21, 45.7, 382. */
+function short(value: number): string {
+  if (value >= 100) return Math.round(value).toLocaleString('en-US')
+  if (value >= 10) return value.toFixed(1)
+  return value.toFixed(2)
+}
+
+const SECONDS_PER_MINUTE = 60
+const SECONDS_PER_HOUR = 3600
+const SECONDS_PER_DAY = 86_400
+const SECONDS_PER_YEAR = 365.25 * SECONDS_PER_DAY
+
+/**
+ * A length of time in the friendliest unit: "7.21 µs", "5.15 ms", "3.2 hours", "21.27 years".
+ * Takes seconds.
+ */
+export function formatDuration(seconds: number): string {
+  if (!Number.isFinite(seconds)) return '∞'
+  if (seconds <= 0) return '0 s'
+  if (seconds >= SECONDS_PER_YEAR) return `${formatNumber(seconds / SECONDS_PER_YEAR)} years`
+  if (seconds >= SECONDS_PER_DAY) return `${short(seconds / SECONDS_PER_DAY)} days`
+  if (seconds >= SECONDS_PER_HOUR) return `${short(seconds / SECONDS_PER_HOUR)} hours`
+  if (seconds >= SECONDS_PER_MINUTE) return `${short(seconds / SECONDS_PER_MINUTE)} min`
+  if (seconds >= 1) return `${short(seconds)} s`
+  if (seconds >= 1e-3) return `${short(seconds * 1e3)} ms`
+  if (seconds >= 1e-6) return `${short(seconds * 1e6)} µs`
+  if (seconds >= 1e-9) return `${short(seconds * 1e9)} ns`
+  return `${scientific(seconds, 2)} s`
+}
+
+const LIGHT_SPEED_KM_PER_S = 299_792.458
+
+/**
+ * A speed given as a fraction of light speed. Fast speeds show as "% c" (percent of light speed),
+ * everyday speeds as km/s or km/h so they mean something: "99.00% c", "7.66 km/s", "900 km/h".
+ */
+export function formatSpeed(beta: number): string {
+  if (beta >= 0.001) {
+    const percent = beta * 100
+    return `${percent.toFixed(percent >= 99 ? 2 : 1)}% c`
+  }
+  const kmPerSecond = beta * LIGHT_SPEED_KM_PER_S
+  if (kmPerSecond >= 1) return `${short(kmPerSecond)} km/s`
+  return `${Math.round(kmPerSecond * 3600).toLocaleString('en-US')} km/h`
+}
+
+/**
+ * The time stretch (Lorentz factor). Near 1 it shows the tiny extra as "1 + 3.26 × 10⁻¹⁰",
+ * because "1.00" would hide the whole point.
+ */
+export function formatStretch(gamma: number, gammaMinusOne: number): string {
+  if (gammaMinusOne < 0.001) return gammaMinusOne === 0 ? '1' : `1 + ${scientific(gammaMinusOne, 2)}`
+  return formatNumber(gamma)
+}

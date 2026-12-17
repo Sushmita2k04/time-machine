@@ -20,7 +20,7 @@ describe('App', () => {
 
   it('opens the calculator page', () => {
     renderAt('/calculator')
-    expect(screen.getByRole('heading', { name: 'Calculator' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'How far into the future?' })).toBeInTheDocument()
   })
 
   it('shows a fallback for unknown pages', () => {

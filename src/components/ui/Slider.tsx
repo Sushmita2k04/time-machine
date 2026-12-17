@@ -26,7 +26,8 @@ export function Slider({ label, value, min, max, step = 1, onChange, formatValue
         <label htmlFor={id} className="font-mono text-xs uppercase tracking-[0.2em] text-neon">
           {label}
         </label>
-        <output htmlFor={id} className="font-mono text-sm text-white tabular-nums">
+        {/* Hidden from screen readers: the slider already reads this value out through aria-valuetext. */}
+        <output htmlFor={id} aria-hidden="true" className="font-mono text-sm text-white tabular-nums">
           {shown}
         </output>
       </div>
